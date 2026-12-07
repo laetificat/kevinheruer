@@ -15,7 +15,7 @@ of how to diagnose and fix slow (Oh My Zsh) shells.
 
 You start by measuring actual load times to set a base with a simple function you can 
 put into your .zshrc file:
-{{< code language="bash" >}}
+{{< code language="bash" open="true" >}}
 timezsh() {
   shell=${1-$SHELL}
   for i in $(seq 1 10); do /usr/bin/time $shell -i -c exit; done
@@ -25,7 +25,7 @@ timezsh() {
 Now you can run timezsh and see how long it takes for your shell to start up and be ready. 
 To figure out exactly which plugin is causing the slowdown you can run the following to 
 see how long it takes for each plugin to be loaded in:
-{{< code language="bash" >}}
+{{< code language="bash" open="true" >}}
 # Load all of the plugins that were defined in ~/.zshrc  
 for plugin ($plugins); do
   timer=$(($(gdate +%s%N)/1000000))
@@ -42,7 +42,7 @@ done
 
 In my case it was the kubectl plugin for Oh My Zsh, the fix was to use the given kubectl command 
 to load in the autocomplete:
-{{< code language="bash" >}}
+{{< code language="bash" open="true" >}}
 function kubectl() {
     if ! type __start_kubectl >/dev/null 2>&1; then
         source <(command kubectl completion zsh)

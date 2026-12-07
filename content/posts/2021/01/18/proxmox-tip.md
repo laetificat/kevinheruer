@@ -10,7 +10,7 @@ showFullContent = false
 +++
 
 When you're using Proxmox for free without any subscription you may see 
-{{< code language="bash" >}}
+{{< code language="bash" open="true" >}}
 TASK ERROR: command 'apt-get update' failed: exit code 100
 {{< /code >}}
 The issue here is that by default Proxmox is using subscription only repos, 
@@ -22,7 +22,7 @@ worth paying for the subscription.
 
 To change the repo edit your `/etc/apt/sources.list` and set the repo to 
 `pve-no-subscription`.
-{{< code language="bash" >}}
+{{< code language="bash" open="true" >}}
 deb http://ftp.debian.org/debian buster main contrib
 deb http://ftp.debian.org/debian buster-updates main contrib
 
