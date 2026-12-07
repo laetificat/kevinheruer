@@ -1,5 +1,5 @@
 baseurl = "/"
-languageCode = "en-us"
+locale = "en-us"
 theme = "terminal"
 pagination.pagerSize = 5
 
@@ -46,7 +46,7 @@ pagination.pagerSize = 5
 
 [languages]
   [languages.en]
-    languageName = "English"
+    label = "English"
     title = "Kevin Heruer"
 
     [languages.en.params]
