@@ -12,31 +12,31 @@ This post merges both [A little follow up on this post](/posts/2021/01/21/increa
 and fixes a couple of mistakes.
 
 First off, go to your Proxmox host. Run the resize command:
-{{< code language="bash" >}}
+{{< code language="bash" open="true" >}}
 qm resize <vmid> <disk> <size> 
 {{< /code >}}
 where `vmid` is the ID in your VM ID, `disk` is the identifier of the disk inside the VM, it's most likely to be `scsi0`. 
 `size` is the size you want to add or remove, something like `+100G` or `+1T` is both valid.
 
 Now go into your VM, run the following command to check if the system has notices a disk resize:
-{{< code language="bash" >}}
+{{< code language="bash" open="true" >}}
 dmesg | grep sda
 {{< /code >}}
 Where `sda` is the disk, it could be vda or sdb.
 
 Run the following command to get your disk and display the partitions, remember to change `sda` if required.
-{{< code language="bash" >}}
+{{< code language="bash" open="true" >}}
 fdisk -l /dev/sda | grep ^/dev
 {{< /code >}}
 Remember the number of the partition you want to increase, it's most likely the biggest one.
 
 Run the following command to open parted with the drive:
-{{< code language="bash" >}}
+{{< code language="bash" open="true" >}}
 parted /dev/sda
 {{< /code >}}
 
 Run a `list` to check if everything is recognized correctly and run the following command:
-{{< code language="bash" >}}
+{{< code language="bash" open="true" >}}
 resizepart <partition number, integer only> 100%
 {{< /code >}}
 You could change the 100% to add only a percentage of the free space and add the remaining 

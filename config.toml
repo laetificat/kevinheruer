@@ -1,15 +1,16 @@
 baseurl = "/"
 languageCode = "en-us"
 theme = "terminal"
-paginate = 5
+pagination.pagerSize = 5
+
+# Required for Chroma and the custom syntax highlighting.
+[markup.highlight]
+  noClasses = false
 
 [params]
   # dir name of your main content (default is `content/posts`).
   # the list of set content will show up on your index page (baseurl).
   contentTypeName = "posts"
-
-  # ["orange", "blue", "red", "green", "pink"]
-  themeColor = "orange"
 
   # if you set this to 0, only submenu trigger will be visible
   showMenuItems = 2
@@ -47,6 +48,8 @@ paginate = 5
   [languages.en]
     languageName = "English"
     title = "Kevin Heruer"
+
+    [languages.en.params]
     subtitle = "I break stuff"
     owner = ""
     keywords = ""
@@ -56,6 +59,8 @@ paginate = 5
     readOtherPosts = "Read other posts"
     missingContentMessage = "Page not found..."
     missingBackButtonLabel = "Back to home page"
+    newerPosts = "Newer posts"
+    olderPosts = "Older posts"
 
     [languages.en.params.logo]
       logoText = "Kevin Heruer"

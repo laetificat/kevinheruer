@@ -24,7 +24,7 @@ for changing panels, `C-b + c` for creating a new window, and `C-b + x` for clos
 I also use `C-b %` and `C-b + "` for splitting a window/creating panels quite often.
 
 The full tmux lsk -N|more output:
-{{< code language="bash" >}}
+{{< code language="bash" open="true" >}}
 C-b C-b     Send the prefix key
 C-b C-o     Rotate through the panes
 C-b C-z     Suspend the current client
