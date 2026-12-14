@@ -10,6 +10,13 @@ on:
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
+  schedule:
+    - cron: '17 7 * * *'
+      timezone: Europe/Amsterdam
+
+concurrency:
+  group: website-${{ github.ref }}
+  cancel-in-progress: false
 
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
@@ -54,7 +61,7 @@ jobs:
       run: |
         ./hugo --minify
         
-    - name: copy to server
+    - name: Deploy changed output
       if: steps.mode.outputs.production == 'true'
       id: deploy
       env:
@@ -62,8 +69,18 @@ jobs:
       shell: bash
       run: |
         : "${DEPLOY_HOST:?DEPLOY_HOST is missing}"
-        rsync -avz --delete -e 'ssh -o BatchMode=yes -o StrictHostKeyChecking=yes' \
-          ./public/ "deploy@${DEPLOY_HOST}:/var/www/kevinheruer.nl/public/"
+        target="deploy@${DEPLOY_HOST}:/var/www/kevinheruer.nl/public/"
+        ssh_command='ssh -o BatchMode=yes -o StrictHostKeyChecking=yes'
+
+        # Fresh Hugo builds have fresh mtimes, even when their contents match.
+        changes=$(rsync -rlcni --delete -e "$ssh_command" ./public/ "$target")
+        if [[ -z "$changes" ]]; then
+          echo 'Published content is unchanged; skipping deploy and cache purge.'
+          echo 'deployed=false' >> "$GITHUB_OUTPUT"
+          exit 0
+        fi
+
+        rsync -avzc --delete -e "$ssh_command" ./public/ "$target"
         echo 'deployed=true' >> "$GITHUB_OUTPUT"
   purge_cache:
     if: needs.build_and_deploy.outputs.deployed == 'true'
