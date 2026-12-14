@@ -7,7 +7,6 @@ tags = ["ai", "ai-agents", "software-engineering", "career"]
 keywords = ["ai agents", "programming", "software engineering", "software factory", "agent harness", "code monkey", "testing"]
 description = "Why I think programming in the traditional sense has no place in most workplaces"
 showFullContent = false
-draft = true
 +++
 ## Why I think programming in the traditional sense has no place in most workplaces
 
@@ -68,13 +67,16 @@ creating unmaintainable slop and a software (product?) engineer.
 Everyone knows how to use a stove, but a chef has the skills to create a five star meal with it.
 Anyone can set a new lap record with a self driving car, but a skilled driver is able to give it feedback and improve the car.
 
+Another important part is to understand the correct wording for things, agents are trained on books like "The Pragmatic Programmer" and "Clean Code".
+Learn the terms so you and the agent are on the same level and you don't have to try to explain your ideas with a workaround of words.
+
 ## The risks
 
 Now I hear you ask, but what about ...?
 
 - **Security?** The best developers in the world still create bugs and security holes. Make them known and let your AI check for them.
 - **Code quality?** You can steer your agent in the right direction, AI agents don't have a bad day and always be consistent. Good or bad.
-- **The providers stealing your data?** Local models are available.
+- **The providers stealing your data?** Local models are available, but are behind.
 
 Look, AI isn't all there yet. Especially running local. We are dependent on providers with their data centers to generate our code, it's
 Adobe's wet dream, selling software you can't crack and lock you in. But that will change, technology will continue to progress and local AI models will
@@ -82,11 +84,11 @@ be capable enough to be your code monkey without it making the obvious mistakes.
 
 The biggest problem is collateral damage, with AI you can create a _lot_ in a _very_ short time. Meaning you have a huge impact on a day to
 day basis and the guardrails for AI is lacking, there are no projects or ready to use libraries to grab that prevents you from nuking
-your company.
+your company. Yet.
 
 ## Testing
 
-Testing also becomes even more important. I always wrote my tests but after I did the implementation (I know, I know bad habit) but now
+Testing also becomes even more important. I always wrote my tests but after I did the implementation (I know, I know, bad habit) but now
 your tests are going to be your proof of your agent's work, not just yours. But you're still responsible so put your effort and time in
 writing tests and creating good test environments. The easiest way is to just blackbox e2e test everything if you have nothing.
 
